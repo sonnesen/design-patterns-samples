@@ -1,0 +1,29 @@
+@startuml
+title Diagrama de classes: Prototype
+
+interface Prototype<T> <<interface>> {
+  +clone(): T
+}
+
+abstract class Payment implements Prototype<Payment> {
+  -amount: double
+  -currency: String
+  -recipient: String
+  +Payment(amount: double, currency: String, recipient: String)
+  +clone(): Payment
+}
+
+class CreditCardPayment extends Payment {
+  -cardNumber: String
+  -installments: int
+  +CreditCardPayment(amount: double, currency: String, recipient: String, cardNumber: String, installments: int)
+  +clone(): CreditCardPayment
+}
+
+class PixPayment extends Payment {
+  -pixKey: String
+  +PixPayment(amount: double, currency: String, recipient: String, pixKey: String)
+  +clone(): PixPayment
+}
+
+@enduml

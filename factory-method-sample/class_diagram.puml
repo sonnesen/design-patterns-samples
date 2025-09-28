@@ -1,0 +1,85 @@
+@startuml
+
+title Diagrama de classes: Factory Method
+
+interface Pagamento <<interface>> {
+    +processar(valor: BigDecimal): void
+}
+
+class BoletoPagamento implements Pagamento {
+    +processar(valor: BigDecimal): void
+}
+
+class CartaoCreditoPagamento implements Pagamento {
+    +processar(valor: BigDecimal): void
+}
+
+class PixPagamento implements Pagamento {
+    +processar(valor: BigDecimal): void
+}
+
+abstract class ProcessadorPagamento <<abstract>> {
+    +processar(valor: BigDecimal): void
+    #criarPagamento(): Pagamento
+}
+
+class ProcessadorBoleto extends ProcessadorPagamento {
+    +criarPagamento(): Pagamento
+}
+
+class ProcessadorCartaoCredito extends ProcessadorPagamento {
+    +criarPagamento(): Pagamento
+}
+
+class ProcessadorPix extends ProcessadorPagamento {
+    +criarPagamento(): Pagamento
+}
+
+ProcessadorPagamento ..> Pagamento : cria >
+
+note left of Pagamento
+    Define a interface para
+    os objetos de pagamento.
+end note
+
+note bottom of BoletoPagamento
+    Implementa o processamento
+    de pagamento via boleto.
+end note
+
+note bottom of CartaoCreditoPagamento
+    Implementa o processamento
+    de pagamento via cartão de crédito.
+end note
+
+note bottom of PixPagamento
+    Implementa o processamento
+    de pagamento via Pix.
+end note
+
+note right of ProcessadorPagamento
+    Define o método factory
+    abstrato criarPagamento().
+end note
+
+note bottom of ProcessadorBoleto
+    Implementa o método factory
+    para criar BoletoPagamento.
+end note
+
+note bottom of ProcessadorCartaoCredito
+    Implementa o método factory
+    para criar CartaoCreditoPagamento.
+end note
+
+note bottom of ProcessadorPix
+    Implementa o método factory
+    para criar PixPagamento.
+end note
+
+skinparam class {
+        BackgroundColor<<interface>> LightYellow
+        BorderColor<<interface>> DarkBlue
+}
+
+@enduml

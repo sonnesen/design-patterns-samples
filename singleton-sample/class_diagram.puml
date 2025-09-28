@@ -1,0 +1,48 @@
+@startuml
+
+title Singleton Pattern Variations
+
+package classic {
+	class PaymentLogger {
+		- static PaymentLogger instance
+		- PaymentLogger()
+		+ static synchronized PaymentLogger getInstance()
+		+ void log(String message)
+	}
+}
+
+package eager_init {
+	class PaymentLogger {
+		- static final PaymentLogger instance
+		- PaymentLogger()
+		+ static PaymentLogger getInstance()
+		+ void log(String message)
+	}
+}
+
+package holder {
+	class PaymentLogger {
+		- PaymentLogger()
+		+ static PaymentLogger getInstance()
+		+ void log(String message)
+	}
+
+	class Holder <<inner>> {
+		- static final PaymentLogger INSTANCE
+	}
+
+	PaymentLogger -- Holder : owns <
+}
+
+package enum_singleton {
+	enum PaymentLogger {
+		+ void log(String message)
+	}
+}
+
+App ..> classic.PaymentLogger
+App ..> eager_init.PaymentLogger
+App ..> holder.PaymentLogger
+App ..> enum_singleton.PaymentLogger
+
+@enduml

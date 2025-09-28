@@ -1,0 +1,80 @@
+@startuml
+title Class Diagram: Abstract Factory Pattern
+
+' Agrupando interfaces
+package "Payment Interfaces" <<Rectangle>> {
+    interface BoletoPayment <<interface>> {
+        +processPayment(amount: double): void
+    }
+    interface CreditCardPayment <<interface>> {
+        +processPayment(amount: double): void
+    }
+    interface CryptoPayment <<interface>> {
+        +processPayment(amount: double): void
+    }
+}
+
+package "Factory Interface" <<Rectangle>> {
+    interface PaymentGatewayFactory <<interface>> {
+        +createCreditCardPayment(): CreditCardPayment
+        +createBoletoPayment(): BoletoPayment
+        +createCryptoPayment(): CryptoPayment
+    }
+}
+
+' Agrupando implementações PayPal
+package "PayPal Implementation" <<Frame>> {
+    class PayPalCreditCardPayment
+    class PayPalBoletoPayment
+    class PayPalCryptoPayment
+    class PayPalGatewayFactory
+}
+
+' Agrupando implementações Stripe
+package "Stripe Implementation" <<Frame>> {
+    class StripeCreditCardPayment
+    class StripeBoletoPayment
+    class StripeCryptoPayment
+    class StripeGatewayFactory
+}
+
+class ShoppingCart {
+        -paymentGatewayFactory: PaymentGatewayFactory
+        +ShoppingCart(paymentGatewayFactory: PaymentGatewayFactory)
+        +checkout(paymentType: String, amount: double): void
+}
+
+' Realizações das interfaces de produto
+PayPalCreditCardPayment ..|> CreditCardPayment
+PayPalBoletoPayment ..|> BoletoPayment
+PayPalCryptoPayment ..|> CryptoPayment
+StripeCreditCardPayment ..|> CreditCardPayment
+StripeBoletoPayment ..|> BoletoPayment
+StripeCryptoPayment ..|> CryptoPayment
+
+' Realizações das fábricas
+PayPalGatewayFactory ..|> PaymentGatewayFactory
+StripeGatewayFactory ..|> PaymentGatewayFactory
+
+' Dependências de criação
+PayPalGatewayFactory ..> PayPalCreditCardPayment : creates
+PayPalGatewayFactory ..> PayPalBoletoPayment : creates
+PayPalGatewayFactory ..> PayPalCryptoPayment : creates
+StripeGatewayFactory ..> StripeCreditCardPayment : creates
+StripeGatewayFactory ..> StripeBoletoPayment : creates
+StripeGatewayFactory ..> StripeCryptoPayment : creates
+
+' ShoppingCart usa a fábrica
+ShoppingCart --> PaymentGatewayFactory : uses
+
+' Notas explicativas
+note top of PaymentGatewayFactory : Abstract Factory
+note right of ShoppingCart : Cliente que usa a fábrica
+
+skinparam packageStyle rectangle
+skinparam class {
+        BackgroundColor<<interface>> LightYellow
+        BorderColor<<interface>> DarkBlue
+}
+
+@enduml

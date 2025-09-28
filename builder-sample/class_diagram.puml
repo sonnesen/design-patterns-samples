@@ -1,0 +1,84 @@
+@startuml
+
+title Diagrama de classes: Builder
+
+interface Boleto <<interface>> {
+  +getBareCode(): String
+  +getDueDate(): Date
+  +getAmount(): BigDecimal
+  +getPayer(): String
+  +getPayee(): String
+}
+
+class BoletoC6 implements Boleto {
+  -bareCode: String
+  -dueDate: Date
+  -amount: BigDecimal
+  -payer: String
+  -payee: String
+  +getBareCode(): String
+  +getDueDate(): Date
+  +getAmount(): BigDecimal
+  +getPayer(): String
+  +getPayee(): String
+}
+
+class BoletoItau implements Boleto {
+  -bareCode: String
+  -dueDate: Date
+  -amount: BigDecimal
+  -payer: String
+  -payee: String
+  +getBareCode(): String
+  +getDueDate(): Date
+  +getAmount(): BigDecimal
+  +getPayer(): String
+  +getPayee(): String
+}
+
+interface BoletoBuilder <<interface>> {
+  +withBareCode(bareCode: String): BoletoBuilder
+  +withDueDate(dueDate: LocalDate): BoletoBuilder
+  +withAmount(amount: BigDecimal): BoletoBuilder
+  +withPayer(payer: String): BoletoBuilder
+  +withPayee(payee: String): BoletoBuilder
+  +build(): Boleto
+}
+
+class C6BoletoBuilder implements BoletoBuilder {
+  -bareCode: String
+  -dueDate: LocalDate
+  -amount: BigDecimal
+  -payer: String
+  -payee: String
+  +withBareCode(bareCode: String): BoletoBuilder
+  +withDueDate(dueDate: LocalDate): BoletoBuilder
+  +withAmount(amount: BigDecimal): BoletoBuilder
+  +withPayer(payer: String): BoletoBuilder
+  +withPayee(payee: String): BoletoBuilder
+  +build(): Boleto
+}
+
+class ItauBoletoBuilder implements BoletoBuilder {
+  -bareCode: String
+  -dueDate: LocalDate
+  -amount: BigDecimal
+  -payer: String
+  -payee: String
+  +withBareCode(bareCode: String): BoletoBuilder
+  +withDueDate(dueDate: LocalDate): BoletoBuilder
+  +withAmount(amount: BigDecimal): BoletoBuilder
+  +withPayer(payer: String): BoletoBuilder
+  +withPayee(payees: String): BoletoBuilder
+  +build(): Boleto
+}
+
+class BoletoGenerator <<director>> {
+  -builder: BoletoBuilder
+  +BoletoGenerator(builder: BoletoBuilder)
+  +buildBoleto(bareCode: String, dueDate: LocalDate, amount: BigDecimal, payer: String, payees: String): Boleto
+}
+
+BoletoGenerator o-- BoletoBuilder : uses >
+
+@enduml
